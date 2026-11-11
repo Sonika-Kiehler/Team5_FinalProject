@@ -1,0 +1,5 @@
+xl330_controller:
+  ros__parameters:
+    port_name: "/dev/ttyUSB0"
+    baud_rate: 57600
+    motor_ids: [0, 1, 2]
