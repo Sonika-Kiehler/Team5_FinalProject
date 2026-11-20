@@ -6,7 +6,7 @@ package_name = 'dxl_control'
 
 setup(
     name=package_name,
-    version='0.0.1',
+    version='0.0.0',
     packages=find_packages(exclude=['test']),
     data_files=[
         ('share/ament_index/resource_index/packages',
@@ -19,7 +19,7 @@ setup(
     zip_safe=True,
     maintainer='sonika-kiehler',
     maintainer_email='sonika586@gmail.com',
-    description='TODO: Package description',
+    description='Team5_FinalProject',
     license='Apache-2.0',
     entry_points={
         'console_scripts': ['xl330_controller = dxl_control.xl330_controller:main'
