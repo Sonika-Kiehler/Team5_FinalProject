@@ -15,7 +15,8 @@ class TwistCommander(Node):
     def twist_callback(self, msg):
         y = msg.angular.z
         x = msg.linear.x
-        command = self.Decoder(x, y)
+        rs = msg.angular.y
+        command = self.Decoder(x, y, rs)
 
         if command == None:
             return
@@ -26,7 +27,7 @@ class TwistCommander(Node):
             self.publisher.publish(output)
         except:
             pass
-    def Decoder(self, x, y):
+    def Decoder(self, x, y, rs):
         if abs(y) > 0.1 or abs(x) > 0.1:
             if abs(x) >= abs(y) and x > 0:
                 command = "forward"
@@ -36,12 +37,18 @@ class TwistCommander(Node):
                 command = "left"
             elif abs(y) >= abs(x) and y < 0:
                 command ="right"
+        elif rs > 0.1:
+            command = "left_head"
+        elif rs < -0.1:
+            command = "right_head"
         else:
             command = "stop"
-
         if command != self.previous_command:
             self.previous_command = command
             return command
+        if command == self.previous_command:
+            if command == "forward" or command == "backward":
+                return command
         return None
     
 def main():
