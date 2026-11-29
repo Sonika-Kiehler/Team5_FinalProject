@@ -15,11 +15,11 @@ EXTENDED_POSITION_MODE = 4
 class Motors(Node):
     def __init__(self):
         super().__init__('xl330_controller')
-        self.declare_parameter('port_name', '/dev/ttyUSB0')
+        self.declare_parameter('port_name', '/dev/ttyUSB1')
         self.declare_parameter('baud_rate', 57600)
         self.declare_parameter('motor_ids', [0, 1, 2])
         self.declare_parameter('feet_step', 200)
-        self.declare_parameter('head_step', 1024)
+        self.declare_parameter('head_step', 512)
         self.declare_parameter('profile_velocity', 200)
 
         port_name = self.get_parameter('port_name').value
@@ -55,11 +55,13 @@ class Motors(Node):
         self.goal = self.present()
         self.center = self.goal[2]
 
-        self.cmds = {'forward' : lambda: self.move(+drive, + drive,0), 
-                     'backward' : lambda: self.move(-drive, -drive,0), 
-                     'left' : lambda: self.move(-drive, +drive, +head), 
-                     'right' : lambda: self.move(+drive, -drive, -head),
-                     'stop' : lambda: self.move(0,0,0, hold = True) }
+        self.cmds = {'forward' : lambda: self.move(-drive, + drive,0), 
+                     'backward' : lambda: self.move(+drive, -drive,0), 
+                     'left' : lambda: self.move(-drive, -drive, -head), 
+                     'right' : lambda: self.move(+drive, +drive, +head),
+                     'stop' : lambda: self.move(0,0,0, hold = True), 
+                     'right_head' : lambda: self.move(0,0,+head),
+                     'left_head' : lambda: self.move(0,0,-head),}
 
         self.create_subscription(String, 'motion_cmd', self.on_cmd, 10)
 
@@ -91,24 +93,28 @@ class Motors(Node):
 
     def on_cmd(self, msg):
         ## takes in command messages and runs the action
-        action = self.cmds.get(msg.data.strip().lower())
+        action = self.cmds.get(str(msg).strip().lower())
         if  action:
             action()
         else:
-            self.get_logger().warn(f"Unknown command: {msg.data}")
+            self.get_logger().warn(f"Unknown command: {stre(msg)}")
 
 def main():
     rclpy.init()
     node = Motors()
     try:
+       ## rclpy.spin(node)
+        node.on_cmd('left')
+        time.sleep(0.2)
+        node.on_cmd('left')
+        time.sleep(0.2)
+        node.on_cmd('left')
+        time.sleep(0.2)
+        node.on_cmd('left')
+        time.sleep(0.2)
 
-        for cmd in ['forward', 'right', 'stop']:
-            print('running', cmd)
-            node.cmds[cmd]()
-            time.sleep(3.0)  
-        
-        
-        rclpy.spin(node)
+
+
     except KeyboardInterrupt:
         pass
     finally:
