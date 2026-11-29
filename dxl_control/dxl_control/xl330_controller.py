@@ -97,23 +97,13 @@ class Motors(Node):
         if  action:
             action()
         else:
-            self.get_logger().warn(f"Unknown command: {stre(msg)}")
+            self.get_logger().warn(f"Unknown command: {str(msg)}")
 
 def main():
     rclpy.init()
     node = Motors()
     try:
-       ## rclpy.spin(node)
-        node.on_cmd('left')
-        time.sleep(0.2)
-        node.on_cmd('left')
-        time.sleep(0.2)
-        node.on_cmd('left')
-        time.sleep(0.2)
-        node.on_cmd('left')
-        time.sleep(0.2)
-
-
+        rclpy.spin(node)
 
     except KeyboardInterrupt:
         pass
