@@ -25,8 +25,8 @@ sudo usermod -aG dialout $USER
 
 Then reboot your computer.
 
-HOW TO SET UP WHATEVER XBOX NEEDS!!!!
+The XBOX controller should be for an XBOX One or newer. Using an appropriate usb cable, plug the controller in to a port on your laptop. Tap the power button to make sure the controller is on (the XBOX logo in the center of the gamepad should be lit up).
 
-HOW TO START PROGRAM!!!!
+HOW TO START PROGRAM!!!
 
 
