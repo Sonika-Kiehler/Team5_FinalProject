@@ -2,7 +2,7 @@
 
 Link to presentation: https://docs.google.com/presentation/d/1O_AsvTARA2AShjXeZWNzkEAzP1lJRONnrl5_xk5jrPM/edit?usp=sharing
 
-In order to utilize this code, a robot dog or similar must be created. The CAD and STL files for the dog are provided in the Physical_Dog folder. M2 screws connect the wheels and flange to the motor head while M2.5 screws connect the motor bodies to the dog body. 
+In order to utilize this code, a robot dog or similar must be created. The CAD and STL files for the dog are provided in the Physical_Dog folder. M2 screws connect the wheels and flange to the motor head while M2.5 screws connect the motor bodies to the dog body. The feet have holes designed to fit these casters: https://www.amazon.com/dp/B081QKS4S2?ref=ppx_yo2ov_dt_b_fed_asin_title. The dog works best if a few rubber bands are added to each wheel to increase traction.
 
 Dynamixel XL330 motors are utilized. The motor IDs for these motors must be set using the Dynamixel Wizard Program. The head motor must have ID 2 and the driving motors IDs 0 and 1. Further instructions on how to change motor IDs and daisy chain the motors are here: https://robotis.us/blogs/robotis-ir-pr-blog/robotis-ir-pr-blog-the-ultimate-dynamixel-daisy-chaining-guide?srsltid=AY6E960hEyYcoiyTZNecibY8z9TDMBKqSAfmtFIUqJns8kVZymAHzKIF
 
