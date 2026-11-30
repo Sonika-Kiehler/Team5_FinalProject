@@ -93,7 +93,7 @@ class Motors(Node):
 
     def on_cmd(self, msg):
         ## takes in command messages and runs the action
-        action = self.cmds.get(str(msg).strip().lower())
+        action = self.cmds.get(msg.data.strip().lower())
         if  action:
             action()
         else:
