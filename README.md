@@ -2,7 +2,11 @@
 
 Link to presentation: https://docs.google.com/presentation/d/1O_AsvTARA2AShjXeZWNzkEAzP1lJRONnrl5_xk5jrPM/edit?usp=sharing
 
-In order to utilize this code, a robot dog or similar must be created. The CAD file for the dog is provided. Dynamixel XL330 motors are utilized. The motor IDs for these motors must be set using the Dynamixel Wizard Program. The head motor must have ID 2 and the driving motors IDs 0 and 1. M2 screws connect the wheels and flange to the motor head while M2.5 screws connect the motor bodies to the dog body.
+In order to utilize this code, a robot dog or similar must be created. The CAD and STL files for the dog are provided in the Physical_Dog folder. M2 screws connect the wheels and flange to the motor head while M2.5 screws connect the motor bodies to the dog body. 
+
+Dynamixel XL330 motors are utilized. The motor IDs for these motors must be set using the Dynamixel Wizard Program. The head motor must have ID 2 and the driving motors IDs 0 and 1. Further instructions on how to change motor IDs and daisy chain the motors are here: https://robotis.us/blogs/robotis-ir-pr-blog/robotis-ir-pr-blog-the-ultimate-dynamixel-daisy-chaining-guide?srsltid=AY6E960hEyYcoiyTZNecibY8z9TDMBKqSAfmtFIUqJns8kVZymAHzKIF
+
+The head motor must be connected to a U2D2 PHB which is then wired to a U2D2. The PHB must connected to a 5 Volt power supply. The U2D2 must be USB connected to your device. The wire between the head motor and PHB should be extended in order to allow a comfortable leash between the dog and your device.
 
 Additionally, you must be able to run Ubuntu and ROS2 on your device. Ubuntu 24.04 and ROS2 Jazzy were utilized in the creation and testing of this code so that is recommended.
 
