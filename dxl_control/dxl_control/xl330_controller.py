@@ -71,15 +71,21 @@ class Motors(Node):
     def find_port(self, baud_rate):
         found = []
         for device in comports():
+            if device.vid != 0x0403:
+                continue
             port = PortHandler(device.device)
 
             try:
                 if port.setBaudRate(baud_rate):
                     if all(self.pk.ping(port, i)[1:] == (COMM_SUCCESS, 0) for i in self.ids):
                         found.append(device.device)
+            except OSError as e:
+                self.get_logger().warn(f"{device.device}: {e}")
             finally:
                 if port.is_open:
                     port.closePort()
+        if len(found) != 1:
+            raise RuntimeError("Could not find exactly one robot.")
         return found[0]
 
     def present(self):
