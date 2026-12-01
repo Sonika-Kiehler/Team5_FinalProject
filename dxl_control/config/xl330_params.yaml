@@ -3,6 +3,6 @@ xl330_controller:
     port_name: "auto"
     baud_rate: 57600
     motor_ids: [0, 1, 2]
-    feet_step: 200
+    feet_step: 150
     head_step: 512
     profile_velocity: 200
