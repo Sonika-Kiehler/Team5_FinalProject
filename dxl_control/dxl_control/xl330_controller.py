@@ -16,12 +16,12 @@ EXTENDED_POSITION_MODE = 4
 class Motors(Node):
     def __init__(self):
         super().__init__('xl330_controller')
-        #self.declare_parameter('port_name', 'auto')
-        #self.declare_parameter('baud_rate', 57600)
-        #self.declare_parameter('motor_ids', [0, 1, 2])
-        #self.declare_parameter('feet_step', 200)
-        #self.declare_parameter('head_step', 512)
-        #self.declare_parameter('profile_velocity', 200)
+        self.declare_parameter('port_name', 'auto')
+        self.declare_parameter('baud_rate', 57600)
+        self.declare_parameter('motor_ids', [0, 1, 2])
+        self.declare_parameter('feet_step', 200)
+        self.declare_parameter('head_step', 512)
+        self.declare_parameter('profile_velocity', 200)
 
         port_name = self.get_parameter('port_name').value
         baud_rate = self.get_parameter('baud_rate').value
@@ -118,10 +118,10 @@ class Motors(Node):
     def on_cmd(self, msg):
         ## takes in command messages and runs the action
         action = self.cmds.get(msg.data.strip().lower())
-        #if  action:
-        action()
-        #else:
-            #self.get_logger().warn(f"Unknown command: {msg.data}")
+        if  action:
+            action()
+        else:
+            self.get_logger().warn(f"Unknown command: {msg.data}")
 
 def main():
     rclpy.init()
