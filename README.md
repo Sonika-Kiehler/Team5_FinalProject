@@ -29,4 +29,13 @@ The XBOX controller should be for an XBOX One or newer. Using an appropriate usb
 
 HOW TO START PROGRAM!!!
 
+Install the controller and build tools:
+sudo apt install ros-jazzy-joy python3-colcon-common-extensions
+
+From the Team5_FinalProject folder build and launch:
+
+source /opt/ros/jazzy/setup.bash
+colcon build --packages-select dxl_control --symlink-install
+source install/setup.bash
+ros2 launch dxl_control motors.launch.py
 

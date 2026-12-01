@@ -33,8 +33,6 @@ class Motors(Node):
         # Initialize PortHandler and PacketHandler
         self.port = PortHandler(port_name)
         self.pk = PacketHandler(2.0)
-        self.port.openPort()
-        self.port.setBaudRate(baud_rate)
 
         # Open port
         if not self.port.openPort():
@@ -63,7 +61,7 @@ class Motors(Node):
                      'right_head' : lambda: self.move(0,0,+head),
                      'left_head' : lambda: self.move(0,0,-head),}
 
-        self.create_subscription(String, 'motion_cmd', self.on_cmd, 10)
+        self.create_subscription(String, 'motion_cmd', self.on_cmd, 1)
 
     def present(self):
         ## gwt present positions of motors and return as list
@@ -79,9 +77,8 @@ class Motors(Node):
 
     def move(self, d0, d1, d2, hold = False):
         ## Move motors by changing the motor goals and writing to motors.
+        self.goal = self.present()
         if hold:
-            self.goal[0] = self.present()[0]
-            self.goal[1] = self.present()[1]
             self.goal[2] = self.center
         else:
             self.goal[0] += d0
@@ -97,7 +94,7 @@ class Motors(Node):
         if  action:
             action()
         else:
-            self.get_logger().warn(f"Unknown command: {str(msg)}")
+            self.get_logger().warn(f"Unknown command: {msg.data}")
 
 def main():
     rclpy.init()

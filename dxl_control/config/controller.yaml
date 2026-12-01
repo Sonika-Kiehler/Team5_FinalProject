@@ -1,0 +1,7 @@
+joy_commander:
+  ros__parameters:
+    axis_linear: 1
+    axis_angular: 0
+    left_trigger: 2
+    right_trigger: 5
+    enable_buttons: [4, 5]

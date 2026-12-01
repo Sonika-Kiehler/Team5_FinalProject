@@ -22,7 +22,7 @@ setup(
     description='Team5_FinalProject',
     license='Apache-2.0',
     entry_points={
-        'console_scripts': ['xl330_controller = dxl_control.xl330_controller:main'
+        'console_scripts': ['xl330_controller = dxl_control.xl330_controller:main', 'enscriber = dxl_control.enscriber:main'
         ],
     },
 )

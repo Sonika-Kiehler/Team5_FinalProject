@@ -10,8 +10,31 @@ def generate_launch_description():
         'config',
         'xl330_params.yaml'
     )
+    controller = os.path.join(
+        get_package_share_directory('dxl_control'),
+        'config',
+        'controller.yaml'
+
+    )
 
     return LaunchDescription([
+        Node(
+
+            package='joy',
+            executable='joy_node',
+            parameters=[{'autorepeat_rate':20.0}],
+            output='screen'
+
+        ),
+        Node(
+
+            package='dxl_control',
+            executable='enscriber',
+            name='joy_commander',
+            parameters=[controller],
+            output='screen'
+        ),
+
         Node(
             package='dxl_control',
             executable='xl330_controller',
