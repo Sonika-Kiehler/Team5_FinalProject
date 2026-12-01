@@ -19,7 +19,7 @@ class Motors(Node):
         self.declare_parameter('port_name', 'auto')
         self.declare_parameter('baud_rate', 57600)
         self.declare_parameter('motor_ids', [0, 1, 2])
-        self.declare_parameter('feet_step', 200)
+        self.declare_parameter('feet_step', 150)
         self.declare_parameter('head_step', 512)
         self.declare_parameter('profile_velocity', 200)
 
