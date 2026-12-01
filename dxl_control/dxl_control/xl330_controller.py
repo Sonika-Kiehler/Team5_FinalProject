@@ -117,7 +117,7 @@ class Motors(Node):
         for n in range(3):
             self.pk.write4ByteTxRx(self.port, self.ids[n], ADDR_GOAL_POSITION, self.goal[n] & 0xFFFFFFFF)
 
-    def head(d2):
+    def head(self, d2):
         self.goal[2] = self.center + d2
         self.pk.write4ByteTxRx(self.port, self.ids[2], ADDR_GOAL_POSITION, self.goal[2] & 0xFFFFFFFF)
 
