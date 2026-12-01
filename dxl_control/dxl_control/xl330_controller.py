@@ -56,7 +56,7 @@ class Motors(Node):
         self.goal = self.present()
         self.center = self.goal[2]
 
-        #self.last_drive = (0, 0)
+        self.last_drive = (0, 0)
 
         self.cmds = {'forward' : lambda: self.move(-drive, + drive,0), 
                      'backward' : lambda: self.move(+drive, -drive,0), 
@@ -103,7 +103,7 @@ class Motors(Node):
     def move(self, d0, d1, d2):
         ## Move motors by changing the motor goals and writing to motors.
         
-        #self.last_drive = (d0, d1)
+        self.last_drive = (d0, d1)
         self.goal[0] += d0
         self.goal[1] += d1
         self.goal[2] = self.center + d2
