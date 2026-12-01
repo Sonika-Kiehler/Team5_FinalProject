@@ -1,8 +1,9 @@
 import rclpy
 from rclpy.node import Node
 from std_msgs.msg import String
-from dynamixel_sdk import PortHandler, PacketHandler
+from dynamixel_sdk import PortHandler, PacketHandler, COMM_SUCCESS
 import time
+from serial.tools.list_ports import comports
 
 ## Control Table for Protocol 2.0
 ADDR_OPERATING_MODE = 11
@@ -15,7 +16,7 @@ EXTENDED_POSITION_MODE = 4
 class Motors(Node):
     def __init__(self):
         super().__init__('xl330_controller')
-        self.declare_parameter('port_name', '/dev/ttyUSB1')
+        self.declare_parameter('port_name', 'auto')
         self.declare_parameter('baud_rate', 57600)
         self.declare_parameter('motor_ids', [0, 1, 2])
         self.declare_parameter('feet_step', 200)
@@ -31,14 +32,16 @@ class Motors(Node):
 
 
         # Initialize PortHandler and PacketHandler
-        self.port = PortHandler(port_name)
+
         self.pk = PacketHandler(2.0)
+        if port_name == 'auto':
+            port_name = self.find_port(baud_rate)
+        self.port = PortHandler(port_name)
 
         # Open port
         if not self.port.openPort():
             self.get_logger().error(f"Failed to open the port: {port_name}")
             return
-
         # Set baudrate
         if not self.port.setBaudRate(baud_rate):
             self.get_logger().error(f"Failed to set baudrate: {baud_rate}")
@@ -53,6 +56,8 @@ class Motors(Node):
         self.goal = self.present()
         self.center = self.goal[2]
 
+        self.last_drive = (0, 0)
+
         self.cmds = {'forward' : lambda: self.move(-drive, + drive,0), 
                      'backward' : lambda: self.move(+drive, -drive,0), 
                      'left' : lambda: self.move(-drive, -drive, -head), 
@@ -62,6 +67,20 @@ class Motors(Node):
                      'left_head' : lambda: self.move(0,0,-head),}
 
         self.create_subscription(String, 'motion_cmd', self.on_cmd, 1)
+
+    def find_port(self, baud_rate):
+        found = []
+        for device in comports():
+            port = PortHandler(device.device)
+
+            try:
+                if port.setBaudRate(baud_rate):
+                    if all(self.pk.ping(port, i)[1:] == (COMM_SUCCESS, 0) for i in self.ids):
+                        found.append(device.device)
+            finally:
+                if port.is_open:
+                    port.closePort()
+        return found[0]
 
     def present(self):
         ## gwt present positions of motors and return as list
@@ -77,7 +96,11 @@ class Motors(Node):
 
     def move(self, d0, d1, d2, hold = False):
         ## Move motors by changing the motor goals and writing to motors.
-        self.goal = self.present()
+        
+        if hold or (d0, d1) != self.last_drive:
+            self.goal = self.present()
+        
+        self.last_drive = (d0, d1)
         if hold:
             self.goal[2] = self.center
         else:

@@ -30,7 +30,7 @@ The XBOX controller should be for an XBOX One or newer. Using an appropriate usb
 HOW TO START PROGRAM!!!
 
 Install the controller and build tools:
-sudo apt install ros-jazzy-joy python3-colcon-common-extensions
+sudo apt install ros-jazzy-joy python3-colcon-common-extensions python3-serial
 
 From the Team5_FinalProject folder build and launch:
 
