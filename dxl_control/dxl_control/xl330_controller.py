@@ -119,7 +119,7 @@ class Motors(Node):
 
     def head(d):
         self.goal[2] = self.center + d2
-        self.pk.write4ByteTxRx(self.port, self.ids[2], ADDR_GOAL_POSITION, self.goal[n2 & 0xFFFFFFFF)
+        self.pk.write4ByteTxRx(self.port, self.ids[2], ADDR_GOAL_POSITION, self.goal[2] & 0xFFFFFFFF)
 
     def on_cmd(self, msg):
         ## takes in command messages and runs the action
