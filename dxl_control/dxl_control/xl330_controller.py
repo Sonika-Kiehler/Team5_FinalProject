@@ -62,9 +62,9 @@ class Motors(Node):
                      'backward' : lambda: self.move(+drive, -drive,0), 
                      'left' : lambda: self.move(-drive, -drive, -head), 
                      'right' : lambda: self.move(+drive, +drive, +head),
-                     'stop' : lambda: self.move(0,0,0, hold = True), 
-                     'right_head' : lambda: self.move(0,0,+head),
-                     'left_head' : lambda: self.move(0,0,-head),}
+                     'stop' : lambda: self.head(0), 
+                     'right_head' : lambda: self.head(+head),
+                     'left_head' : lambda: self.head(-head),}
 
         self.create_subscription(String, 'motion_cmd', self.on_cmd, 1)
 
@@ -94,22 +94,26 @@ class Motors(Node):
             out.append(signed)
         return out
 
-    def move(self, d0, d1, d2, hold = False):
+    def move(self, d0, d1, d2):
         ## Move motors by changing the motor goals and writing to motors.
         
-        if hold or (d0, d1) != self.last_drive:
-            self.goal = self.present()
+        #if hold or (d0, d1) != self.last_drive:
+            #self.goal = self.present()
         
         self.last_drive = (d0, d1)
-        if hold:
-            self.goal[2] = self.center
-        else:
-            self.goal[0] += d0
-            self.goal[1] += d1
-            self.goal[2] = self.center + d2
+        #if hold:
+            #self.goal[2] = self.center
+        #else:
+        self.goal[0] += d0
+        self.goal[1] += d1
+        self.goal[2] = self.center + d2
             
         for n in range(3):
             self.pk.write4ByteTxRx(self.port, self.ids[n], ADDR_GOAL_POSITION, self.goal[n] & 0xFFFFFFFF)
+
+    def head(d):
+        self.goal[2] = self.center + d2
+        self.pk.write4ByteTxRx(self.port, self.ids[2], ADDR_GOAL_POSITION, self.goal[n2 & 0xFFFFFFFF)
 
     def on_cmd(self, msg):
         ## takes in command messages and runs the action
