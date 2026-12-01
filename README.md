@@ -26,7 +26,7 @@ sudo usermod -aG dialout $USER
 Dynamixel packages will need to be installed by running in terminal:
 
 sudo apt update
-sudo apt install ros-jazzy-dynamixel-hardware-interface ros-jazzy-dynamixel-interfaces ros-jazzy-ros2-control ros-jazzy-ros2-controllers ros-jazzy-dynamixel-sdk
+sudo apt install ros-jazzy-dynamixel-hardware-interface ros-jazzy-dynamixel-interfaces ros-jazzy-ros2-control ros-jazzy-ros2-controllers ros-jazzy-dynamixel-sdk ros-jazzy-joy
 sudo usermod -aG dialout $USER
 
 Then reboot your computer.
